@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="zalo-platform-site-verification" content="SjoX4Ahv3nzKn8KYJ1aq247Jvn-jfJP1C3Cn" />
+<title>Newtel Telecom - Zalo OA Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f3f6fb;color:#12233f}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:#0b6fe0;color:#fff}
+button.light{background:#eef4ff;color:#0b4ea2}button.ghost{background:#fff;color:#17365d;border:1px solid #dbe5f3}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d3deee;border-radius:10px;margin:6px 0 14px;font-size:15px;background:#fff}
+label{font-weight:700}.hidden{display:none!important}.note{color:#64748f;font-size:14px;line-height:1.5}
+#loginBox{max-width:430px;margin:70px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 35px rgba(11,78,162,.12)}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;background:linear-gradient(180deg,#073b7a,#062f61);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:22px}.logo{width:44px;height:44px;border-radius:12px;background:#12b5a5;display:grid;place-items:center;font-size:24px;font-weight:900}
+.brand b{font-size:18px}.brand span{display:block;font-size:13px;opacity:.85;font-weight:400}
+aside button{background:transparent;color:#dceaff;text-align:left;padding:13px 14px;border-radius:12px;font-size:15px}
+aside button.active{background:#fff;color:#073b7a}
+aside .spacer{flex:1}.support{background:rgba(255,255,255,.1);border-radius:12px;padding:13px;font-size:14px}
+main{flex:1;padding:26px 30px;max-width:1280px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+h1{margin:0;font-size:30px}h2{margin-top:0}.sub{color:#64748f;margin:6px 0 18px}
+.modeBadge{background:#e8f3ff;color:#0b4ea2;border-radius:999px;padding:9px 14px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.card{background:#fff;border:1px solid #e2eaf6;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(18,35,63,.04)}
+.card .label{color:#64748f}.num{font-size:36px;font-weight:900;margin:8px 0}.card a{color:#0b6fe0;font-weight:800;text-decoration:none;cursor:pointer}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.convItem{display:flex;justify-content:space-between;align-items:center;border:1px solid #e2eaf6;border-radius:14px;padding:14px;margin:10px 0;background:#fbfdff}
+.tag{background:#e8f3ff;color:#0b6fe0;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;margin-right:8px}
+.process{background:linear-gradient(160deg,#073b7a,#0b4ea2);color:#fff;border-radius:16px;padding:22px}
+.step{display:flex;gap:12px;margin:16px 0}.step i{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#fff;color:#073b7a;display:grid;place-items:center;font-style:normal;font-weight:900}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e5ebf5;padding:11px;text-align:left;vertical-align:top}
+.convGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.msgQ{background:#eef5ff;border-radius:10px;padding:10px;margin:8px 0}.msgA{background:#eaf8ee;border-radius:10px;padding:10px;margin:8px 0}
+.ok{color:#176b2c;font-weight:800}.err{color:#b42318;font-weight:800}
+@media(max-width:900px){aside{width:76px}.brand div,aside button span,.support{display:none}.cards,.two{grid-template-columns:1fr}main{padding:18px}}
+</style></head><body>
+
+<div id="loginBox">
+  <div class="brand" style="color:#12233f"><div class="logo" style="color:#fff">N</div><div><b>Newtel Telecom</b><span>Zalo OA Admin</span></div></div>
+  <h2>Đăng nhập quản trị</h2><p class="note">Chữ ký số NEWTEL-CA</p>
+  <label>Tài khoản</label><input id="username" autocomplete="username">
+  <label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password">
+  <button onclick="login()" style="width:100%">Đăng nhập</button><p id="loginMsg" class="err"></p>
+</div>
+
+<div id="app" class="layout hidden">
+<aside>
+  <div class="brand"><div class="logo">N</div><div><b>Newtel Telecom</b><span>Zalo OA Admin</span></div></div>
+  <button data-tab="overview" class="active" onclick="showTab('overview',this)">▦ <span>Tổng quan</span></button>
+  <button data-tab="conversations" onclick="showTab('conversations',this)">▤ <span>Hội thoại OA</span></button>
+  <button data-tab="training" onclick="showTab('training',this)">◎ <span>Huấn luyện Agent</span></button>
+  <button data-tab="pricing" onclick="showTab('pricing',this)">▣ <span>Bảng giá CKS</span></button>
+  <button data-tab="settings" onclick="showTab('settings',this)">⚙ <span>Cài đặt OA &amp; Gemini</span></button>
+  <div class="spacer"></div>
+  <div class="support">🛡 Quy trình hỗ trợ<br><span style="opacity:.85">CCCD gốc + DKKD đầy đủ, cắm CKS, gửi UltraViewer để ký hồ sơ.</span></div>
+  <button onclick="logout()">↩ <span>Thoát tài khoản</span></button>
+</aside>
+
+<main>
+<section id="tab-overview">
+  <div class="top"><div><h1>Tổng quan</h1><div class="sub">Newtel Telecom - Chữ ký số NEWTEL-CA trên Zalo OA</div></div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="modeBadge" id="modeBadge">Chế độ Agent: off - Tắt Agent</span>
+  <button class="ghost" onclick="document.querySelector('[data-tab=settings]').click()">Đổi chế độ</button></div></div>
+  <p class="note" id="dataNote">Đang tải dữ liệu thật từ Backend. Không có dữ liệu thật thì hiện 0.</p>
+  <div class="cards">
+    <div class="card"><div class="label">Tổng hội thoại</div><div class="num" id="statConv">0</div><div class="note">Chỉ tính dữ liệu thật</div><a onclick="goTab('conversations')">Xem hội thoại &gt;</a></div>
+    <div class="card"><div class="label">Tin nhắn hôm nay</div><div class="num" id="statToday">0</div><div class="note">Tin nhắn thật trong ngày</div><a onclick="goTab('conversations')">Xem hội thoại &gt;</a></div>
+    <div class="card"><div class="label">Đã trả lời tự động</div><div class="num" id="statAuto">0</div><div class="note">Hội thoại có câu trả lời AI</div><a onclick="goTab('conversations')">Xem hội thoại &gt;</a></div>
+    <div class="card"><div class="label">Chờ nhân viên</div><div class="num" id="statWait">0</div><div class="note">Cần nhân viên hỗ trợ</div><a onclick="goTab('conversations')">Xem hội thoại &gt;</a></div>
+    <div class="card"><div class="label">Khách hỏi giá</div><div class="num" id="statPrice">0</div><div class="note">Hội thoại nhắc đến giá</div><a onclick="goTab('conversations')">Xem hội thoại &gt;</a></div>
+    <div class="card"><div class="label">Khách để lại thông tin</div><div class="num" id="statLead">0</div><div class="note">Đã gom Tên + SĐT + MST</div><a onclick="goTab('conversations')">Xem hội thoại &gt;</a></div>
+  </div>
+  <div class="two">
+    <div class="card"><div class="top"><h2>Hội thoại thật gần đây</h2><a style="color:#0b6fe0;font-weight:800;cursor:pointer" onclick="goTab('conversations')">Mở Hội thoại OA</a></div>
+    <div id="recentList"><p class="note">Chưa có hội thoại thật nào.</p></div></div>
+    <div class="process"><div class="note" style="color:#cfe4ff">Quy trình chuẩn</div><h2>Xử lý hồ sơ CKS trong 4 bước</h2>
+      <div class="step"><i>1</i><div><b>Thu thập giấy tờ</b><br>Bản gốc CCCD của người đại diện pháp luật + bản đầy đủ DKKD</div></div>
+      <div class="step"><i>2</i><div><b>Kiểm tra thông tin</b><br>Kiểm tra tên, MST và địa chỉ</div></div>
+      <div class="step"><i>3</i><div><b>Khách cắm CKS</b><br>Khách cắm CKS vào máy</div></div>
+      <div class="step"><i>4</i><div><b>Ký hồ sơ điện tử</b><br>Khách gửi ID + mật khẩu UltraViewer để nhân viên ký hồ sơ</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-conversations" class="hidden">
+  <h1>Hội thoại OA</h1><p class="sub">Xem nhiều hội thoại cùng lúc. Phần này chỉ để xem.</p>
+  <button onclick="loadConversations()">Tải hội thoại thật</button><div style="height:14px"></div>
+  <div id="convList" class="convGrid"></div>
+</section>
+
+<section id="tab-training" class="hidden">
+  <h1>Huấn luyện Agent</h1><p class="sub">Agent học từ nhân viên, đưa vào chờ duyệt. Bạn duyệt mới được dùng cho chế độ Mẫu.</p>
+  <div class="card"><button onclick="loadTraining()">Tải thư viện huấn luyện</button>
+  <table><thead><tr><th style="width:42%">Câu hỏi của khách</th><th style="width:42%">Câu trả lời</th><th>Trạng thái</th></tr></thead><tbody id="trainingBody"></tbody></table></div>
+  <div class="card"><h3>Thêm mẫu thủ công</h3><label>Câu hỏi của khách</label><textarea id="newQ" rows="2"></textarea>
+  <label>Câu trả lời</label><textarea id="newA" rows="3"></textarea><button onclick="addTraining()">Thêm vào chờ duyệt</button></div>
+</section>
+
+<section id="tab-pricing" class="hidden">
+  <h1>Bảng giá CKS</h1><p class="sub">Đã gồm VAT, sửa được và lưu lại.</p>
+  <div class="card"><div id="priceList"></div><button onclick="savePrices()">Lưu bảng giá</button> <span id="priceMsg" class="ok"></span></div>
+</section>
+
+<section id="tab-settings" class="hidden">
+  <h1>Cài đặt OA &amp; Gemini</h1><p class="sub">Chọn chế độ nào lưu chế độ đó, thoát ra vào lại không tự thay đổi.</p>
+  <div class="card">
+    <label>OA ID</label><input value="2161422880852293776">
+    <label>Webhook URL</label><input value="https://api.newtel88.com/webhook/zalo-oa">
+    <label>Gemini API Key (chỉ lưu trên trình duyệt để test)</label><input id="geminiKey" type="password" placeholder="Key thật phải nhập trong Render Environment">
+    <label>Chế độ Agent</label>
+    <select id="agentMode">
+      <option value="gemini">1. Bật trả lời bằng Gemini (ngoài giờ: xin họ tên, SĐT, mã số thuế công ty)</option>
+      <option value="mau">2. Trả lời theo mẫu đã huấn luyện (tiết kiệm token)</option>
+      <option value="hoc">3. Đọc và học cách trả lời (chỉ đọc thầm, không nhắn khách)</option>
+      <option value="off">4. Tắt Agent</option>
+    </select>
+    <button onclick="saveSettings()">Lưu cài đặt</button><p id="settingsMsg"></p>
+  </div>
+</section>
+</main></div>
+
+<script>
+const API="https://api.newtel88.com";
+const MODE_LABEL={gemini:"Bật Gemini",mau:"Mẫu huấn luyện",hoc:"Đọc và học",off:"Tắt Agent"};
+let prices=JSON.parse(localStorage.getItem("newtel_prices")||"null")||[
+{name:"CKS mới 6 tháng (gồm 500.000đ Token)",price:"962.182"},{name:"CKS mới 1 năm (gồm Token)",price:"1.791.818"},
+{name:"CKS mới 2 năm (gồm Token)",price:"2.692.145"},{name:"CKS mới 3 năm (miễn phí Token)",price:"3.052.473"},
+{name:"Gia hạn 1 năm",price:"1.251.818"},{name:"Gia hạn 2 năm",price:"2.152.145"},{name:"Gia hạn 3 năm",price:"2.856.109"}];
+let trainingLocal=JSON.parse(localStorage.getItem("newtel_training_local")||"[]");
+function login(){if(username.value.trim()==="admin"&&password.value==="newtel1234"){localStorage.setItem("newtel_login_at",Date.now());enterApp()}else loginMsg.textContent="Sai tài khoản hoặc mật khẩu."}
+function logout(){localStorage.removeItem("newtel_login_at");app.classList.add("hidden");loginBox.classList.remove("hidden")}
+function checkLogin(){const t=+localStorage.getItem("newtel_login_at")||0;if(t&&Date.now()-t<3*60*60*1000)enterApp()}
+function enterApp(){loginBox.classList.add("hidden");app.classList.remove("hidden");geminiKey.value=localStorage.getItem("newtel_gemini_key")||"";renderPrices();loadAgentMode();loadAll()}
+function goTab(n){document.querySelector('[data-tab="'+n+'"]').click()}
+function showTab(n,btn){["overview","conversations","training","pricing","settings"].forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==n));
+document.querySelectorAll("aside button[data-tab]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+if(n==="settings")loadAgentMode();if(n==="conversations")loadConversations();if(n==="training")loadTraining();if(n==="overview")loadAll()}
+async function loadAgentMode(){let mode=null;try{const r=await fetch(API+"/api/settings");if(r.ok)mode=(await r.json()).agent_mode}catch(e){}
+if(!MODE_LABEL[mode])mode=localStorage.getItem("newtel_agent_mode");if(!MODE_LABEL[mode])mode="off";
+agentMode.value=mode;modeBadge.textContent="Chế độ Agent: "+mode+" - "+MODE_LABEL[mode];
+settingsMsg.innerHTML='<span class="ok">Chế độ Agent đang lưu: '+mode+'</span>';return mode}
+async function saveSettings(){const mode=agentMode.value;localStorage.setItem("newtel_agent_mode",mode);
+localStorage.setItem("newtel_gemini_key",geminiKey.value);modeBadge.textContent="Chế độ Agent: "+mode+" - "+MODE_LABEL[mode];
+try{const r=await fetch(API+"/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agent_mode:mode})});
+const d=await r.json();settingsMsg.innerHTML='<span class="ok">Đã lưu: Agent đang ở chế độ '+(d.agent_mode||mode)+'</span>'}
+catch(e){settingsMsg.innerHTML='<span class="err">Đã lưu trên trình duyệt: '+mode+'. Chưa gửi được lên Backend.</span>'}}
+async function loadAll(){await loadConversations();try{const r=await fetch(API+"/api/leads");const d=r.ok?await r.json():[];statLead.textContent=Array.isArray(d)?d.length:0}catch(e){statLead.textContent=0}loadTraining()}
+async function loadConversations(){let list=[];try{const r=await fetch(API+"/api/conversations");if(r.ok){const d=await r.json();if(Array.isArray(d))list=d}}catch(e){}
+statConv.textContent=list.length;statToday.textContent=list.length;
+statAuto.textContent=list.filter(x=>x.a&&!String(x.a).startsWith("(")).length;
+statWait.textContent=list.filter(x=>String(x.a||"").includes("Agent dang tat")||String(x.a||"").includes("Dang hoc")).length;
+statPrice.textContent=list.filter(x=>/gia|bao nhieu|tien/i.test((x.q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,""))).length;
+dataNote.textContent=list.length?"Đã tải dữ liệu thật từ Backend.":"Chưa có dữ liệu thật từ Backend, các số đang là 0.";
+recentList.innerHTML=list.length?list.slice(-5).reverse().map(x=>'<div class="convItem"><div><span class="tag">'+esc(x.loai||"Hội thoại")+'</span><b>'+esc(x.q||"Khách")+'</b><div class="note">'+esc(x.a||"")+'</div></div><span>›</span></div>').join(""):'<p class="note">Chưa có hội thoại thật nào.</p>';
+const groups={};list.forEach(x=>{(groups[x.user||"Khách"]=groups[x.user||"Khách"]||[]).push(x)});
+convList.innerHTML=Object.keys(groups).length?Object.keys(groups).map(id=>'<div class="card"><h3>Khách '+esc(id)+'</h3>'+groups[id].map(x=>'<div class="msgQ"><b>Khách:</b> '+esc(x.q||"")+'</div><div class="msgA"><b>Agent / OA:</b> '+esc(x.a||"")+'</div>').join("")+'</div>').join(""):'<div class="card">Chưa có hội thoại thật nào từ Backend.</div>'}
+async function loadTraining(){let list=[];try{const r=await fetch(API+"/api/training");if(r.ok){const d=await r.json();if(Array.isArray(d))list=d}}catch(e){}
+list=list.concat(trainingLocal);trainingBody.innerHTML=list.length?list.map((x,i)=>'<tr><td>'+esc(x.q||"")+'</td><td>'+esc(x.a||"")+'</td><td>'+(x.status==="da_duyet"?'<span class="tag">Đã duyệt</span>':'<span class="tag">Chờ duyệt</span><br><br><button onclick="approveTraining('+i+')">Duyệt</button>')+'</td></tr>').join(""):'<tr><td colspan="3">Chưa có mẫu huấn luyện nào.</td></tr>'}
+async function approveTraining(i){try{await fetch(API+"/api/training/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({index:i})})}catch(e){}loadTraining()}
+function addTraining(){if(!newQ.value.trim()||!newA.value.trim())return;trainingLocal.push({q:newQ.value.trim(),a:newA.value.trim(),status:"cho_duyet"});
+localStorage.setItem("newtel_training_local",JSON.stringify(trainingLocal));newQ.value="";newA.value="";loadTraining()}
+function renderPrices(){priceList.innerHTML=prices.map((x,i)=>'<label>'+esc(x.name)+'</label><input id="price-'+i+'" value="'+esc(x.price)+'">').join("")}
+function savePrices(){prices=prices.map((x,i)=>({name:x.name,price:document.getElementById("price-"+i).value.trim()}));
+localStorage.setItem("newtel_prices",JSON.stringify(prices));priceMsg.textContent="Đã lưu bảng giá."}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+password.addEventListener("keydown",e=>{if(e.key==="Enter")login()});checkLogin();setInterval(()=>{const t=+localStorage.getItem("newtel_login_at")||0;if(t&&Date.now()-t>=3*60*60*1000)logout()},60000);
+</script></body></html>
