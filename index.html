@@ -241,10 +241,21 @@ function luuHuanLuyen(){
   localStorage.setItem("newtel_huanluyen_a", document.getElementById("cauTraLoiMau").value);
   document.getElementById("luuHuanLuyenMsg").innerText = "Đã lưu huấn luyện.";
 }
-function luuCaiDat(){
-  localStorage.setItem("newtel_chedo", document.getElementById("cheDoAgent").value);
+async function luuCaiDat(){
+  const mode = document.getElementById("cheDoAgent").value;
+  localStorage.setItem("newtel_chedo", mode);
   localStorage.setItem("newtel_gemini_key_test", document.getElementById("geminiKey").value);
-  document.getElementById("luuCaiDatMsg").innerText = "Đã lưu cài đặt.";
+  try{
+    const res = await fetch(BACKEND + "/api/settings", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({agent_mode: mode})
+    });
+    const data = await res.json();
+    document.getElementById("luuCaiDatMsg").innerText = "Đã lưu: Agent đang ở chế độ " + data.agent_mode;
+  }catch(e){
+    document.getElementById("luuCaiDatMsg").innerText = "Chưa gửi được sang Backend, kiểm tra Render đã Live chưa.";
+  }
 }
 setInterval(taiDuLieuThat, 15000);
 if(localStorage.getItem("newtel_logged_in")==="1" && kiemTraPhien()){ hienTrangChinh(); }
